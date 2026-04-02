@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
-@Tag(name="HelloWorld", description = "Endpoint de pruebas de Swagger/OpenAPI (introducción)")
+@Tag(name="HelloWorld", description = "Endpoint de pruebas de Swagger/OpenAPI (introducción) 🔐 **PROTEGIDOS** ")
 @CrossOrigin("*")
 @RestController
 @RequestMapping("/api/v1/hello-world")
@@ -39,7 +39,7 @@ public class HelloWorldController {
         return entity;
     }
 
-    @PatchMapping()
+    @PatchMapping("/{id}")
     public String patchMethodName(
         @PathVariable String id, 
         @RequestBody String entity) {

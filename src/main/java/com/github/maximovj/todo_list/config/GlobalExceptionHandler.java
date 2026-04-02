@@ -87,11 +87,13 @@ public class GlobalExceptionHandler {
 
     // !! Seguridad / permisos (Spring Security) 
     @ExceptionHandler(AccessDeniedException.class)
-    public ResponseEntity<?> handleAccessDenied() {
-        return ApiResponse.error(
-            HttpStatus.FORBIDDEN,
-            "No tienes permisos para realizar esta acción",
-            null
+    public ResponseEntity<?> handleAccessDenied(AccessDeniedException ex) {
+        List<ApiErrorDto> errores = new ArrayList<>();
+        errores.add(new ApiErrorDto("message", ex.getMessage()));
+        
+        return ApiResponse.forbidden(
+            "No permitido",
+            errores
         );
     }
 
