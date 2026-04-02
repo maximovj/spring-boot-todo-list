@@ -1,18 +1,15 @@
-package com.github.maximovj.todo_list.settings;
+package com.github.maximovj.todo_list.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;
 import io.swagger.v3.oas.models.info.Contact;
-import io.swagger.v3.oas.models.info.License;
 import io.swagger.v3.oas.models.servers.Server;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.Components;
-import io.swagger.v3.oas.models.tags.Tag;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.Arrays;
 import java.util.List;
 
 @Configuration
@@ -32,8 +29,13 @@ public class OpenApiConfig {
                     
                     ### Características principales:
                     - Crear nuevos usuarios
-                    - Autenticar usuarios
+                    - Autenticar usuarios y generar un **TOKEN**
                     - Crear, Leer, Actualizar y Eliminar tareas
+                    - Un USER solo puede crear, ver, editar y eliminar sus propias tareas.
+                    - Un ADMIN puede ver y eliminar las tareas de cualquier usuario.
+
+                    ### NOTA: 
+                    - Desde el **TOKEN** generado se obtiene el **rol** y **username** para la gestión de tareas
                     
                     ### Cómo probar:
                     1. Usa los endpoints directamente desde esta interfaz
