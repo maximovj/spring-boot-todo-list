@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  postgres:
+      image: postgres:17.2
+      container_name: app-todo-lists-postgres
+      environment:
+        POSTGRES_DB: todolist_db
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: postgres
+      ports:
+        - "5432:5432"
+      volumes:
+        - postgres_data:/var/lib/postgresql/data
+        - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      healthcheck:
+        test: ["CMD-SHELL", "pg_isready -U postgres"]
+        interval: 5s
+        timeout: 5s
+        retries: 5
+  
+  api_springboot:
+    container_name: api-springboot-jwt-3
+    environment:
+        APP_DB_URL: jdbc:postgresql://postgres:5432/todolist_db
+        APP_DB_USER: postgres
+        APP_DB_PASSWORD: postgres
+        APP_DB_EXECUTE_SEEDER: always
+    build:
+      context: ./
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  
+volumes:
+  postgres_data:
