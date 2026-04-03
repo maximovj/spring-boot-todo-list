@@ -1,0 +1,367 @@
+{
+  "info": {
+    "_postman_id": "6e396fb3-a9ad-411e-8b06-8720d46bd068",
+    "name": "Api To-do List",
+    "description": "## API REST para gestión de tareas\n\nEsta API permite realizar operaciones CRUD completas sobre tareas.\n\n### Características principales:\n\n- Crear nuevos usuarios\n    \n- Autenticar usuarios y generar un **TOKEN** (accessToken)\n    \n- Crear, Leer, Actualizar y Eliminar tareas\n    \n- Un USER solo puede crear, ver, editar y eliminar sus propias tareas.\n    \n- Un ADMIN puede ver y eliminar las tareas de cualquier usuario.\n    \n\n### NOTA:\n\n- Desde el **TOKEN** generado se obtiene el **rol** y **username** para la gestión de tareas\n    \n- El **TOKEN** (accessToken) dura 15 minutos\n    \n- El **REFRESH_TOKEN** (refreshToken) dura 30 minutos\n    \n- En está interfaz el **TOKEN** se guardar como variable de entorno desde la colección\n    \n\n### Cómo probar:\n\n1. Usa los endpoints directamente desde esta interfaz\n    \n2. Seleccione un HTTP y haz clic en \"Send\" para probar cada endpoint\n    \n3. Para endpoints protegidos, usa /login (Auth > Login) para generar el token\n    \n\n[Víctor J. - Website](https://github.com/maximovj)\n\n[Send email to Víctor J.](https://mailto:maximovj@outlook.com)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "49272849",
+    "_collection_link": "https://go.postman.co/collection/49272849-6e396fb3-a9ad-411e-8b06-8720d46bd068?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"user.demo\",\r\n  \"password\": \"user.demo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL_AUTH}}/login",
+              "host": [
+                "{{BASE_URL_AUTH}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Login con USER",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"john.doe\",\r\n  \"password\": \"user123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL_AUTH}}/login",
+                  "host": [
+                    "{{BASE_URL_AUTH}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": null
+            },
+            {
+              "name": "Login con ADMIN",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL_AUTH}}/login",
+                  "host": [
+                    "{{BASE_URL_AUTH}}"
+                  ],
+                  "path": [
+                    "login"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": null
+            }
+          ]
+        },
+        {
+          "name": "Registrar usuario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"User Demo\",\r\n  \"username\": \"user.demo\",\r\n  \"email\": \"user.demo@example.com\",\r\n  \"password\": \"user.demo\",\r\n  \"confirm_password\": \"user.demo\",\r\n  \"role\": \"USER\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL_AUTH}}/register",
+              "host": [
+                "{{BASE_URL_AUTH}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Registrar un usuario con rol USER",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"User Demo\",\r\n  \"username\": \"user.demo\",\r\n  \"email\": \"user.demo@example.com\",\r\n  \"password\": \"user.demo\",\r\n  \"confirm_password\": \"user.demo\",\r\n  \"role\": \"USER\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{BASE_URL_AUTH}}/register",
+                  "host": [
+                    "{{BASE_URL_AUTH}}"
+                  ],
+                  "path": [
+                    "register"
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Filtrar y Paginar tareas",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL_TASKS}}?page=0&size=10&status=PENDING",
+              "host": [
+                "{{BASE_URL_TASKS}}"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "status",
+                  "value": "PENDING"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Bucar tarea por id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL_TASKS}}/1",
+              "host": [
+                "{{BASE_URL_TASKS}}"
+              ],
+              "path": [
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar tarea por id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Tarea a modificar\",\r\n  \"description\": \"Tarea modificado\",\r\n  \"status\": \"COMPLETED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL_TASKS}}/3",
+              "host": [
+                "{{BASE_URL_TASKS}}"
+              ],
+              "path": [
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear tarea",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Tarea nueva\",\r\n  \"description\": \"Tarea a crear\",\r\n  \"status\": \"COMPLETED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL_TASKS}}",
+              "host": [
+                "{{BASE_URL_TASKS}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar tarea por id",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL_TASKS}}/1",
+              "host": [
+                "{{BASE_URL_TASKS}}"
+              ],
+              "path": [
+                "1"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "const path = pm.request.url.path.join(\"/\");\r",
+          "const response = pm.response.json();\r",
+          "\r",
+          "if (response.accessToken && pm.request.method === \"POST\" && path === \"api/v1/auth/login\") {\r",
+          "    pm.collectionVariables.set(\"TOKEN\", response.accessToken);\r",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL_TASKS",
+      "value": ""
+    },
+    {
+      "key": "BASE_URL_AUTH",
+      "value": ""
+    },
+    {
+      "key": "TOKEN",
+      "value": ""
+    }
+  ]
+}

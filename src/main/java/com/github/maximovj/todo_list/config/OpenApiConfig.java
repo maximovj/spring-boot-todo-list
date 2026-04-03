@@ -20,7 +20,7 @@ public class OpenApiConfig {
         return new OpenAPI()
             // Información de la API
             .info(new Info()
-                .title("TODO-LIST API")
+                .title("Api To-do List")
                 .version("1.0.0")
                 .description("""
                     ## API REST para gestión de tareas
@@ -29,13 +29,15 @@ public class OpenApiConfig {
                     
                     ### Características principales:
                     - Crear nuevos usuarios
-                    - Autenticar usuarios y generar un **TOKEN**
+                    - Autenticar usuarios y generar un **TOKEN** (accessToken)
                     - Crear, Leer, Actualizar y Eliminar tareas
                     - Un USER solo puede crear, ver, editar y eliminar sus propias tareas.
                     - Un ADMIN puede ver y eliminar las tareas de cualquier usuario.
 
                     ### NOTA: 
                     - Desde el **TOKEN** generado se obtiene el **rol** y **username** para la gestión de tareas
+                    - El **TOKEN** (accessToken) dura 15 minutos
+                    - El **REFRESH_TOKEN** (refreshToken) dura 30 minutos
                     
                     ### Cómo probar:
                     1. Usa los endpoints directamente desde esta interfaz

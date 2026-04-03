@@ -1,5 +1,7 @@
 package com.github.maximovj.todo_list.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -42,8 +44,10 @@ public class User {
     private String email;
 
     @Column(name = "password", nullable = false)
+    @JsonIgnore
     private String password;
 
+    @JsonIgnore
     private boolean enabled = true;
 
     @Enumerated(EnumType.STRING)
