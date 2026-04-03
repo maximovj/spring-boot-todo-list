@@ -7,14 +7,14 @@ import com.github.maximovj.todo_list.dto.api_response.ApiErrorDto;
 
 public class BaseCustomException extends RuntimeException {
 
-    protected final List<ApiErrorDto> errors;
+    public final List<ApiErrorDto> errors;
 
-    protected BaseCustomException(String message) {
+    public BaseCustomException(String message) {
         super(message);
         this.errors = List.of();
     }
 
-    protected BaseCustomException(String message, List<ApiErrorDto> errors) {
+    public BaseCustomException(String message, List<ApiErrorDto> errors) {
         super(message);
         this.errors = errors;
     }
