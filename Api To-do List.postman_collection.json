@@ -158,7 +158,7 @@
       "name": "Tasks",
       "item": [
         {
-          "name": "Filtrar y Paginar tareas",
+          "name": "Ver tareas",
           "request": {
             "auth": {
               "type": "bearer",
@@ -173,27 +173,141 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{BASE_URL_TASKS}}?page=0&size=10&status=PENDING",
+              "raw": "{{BASE_URL_TASKS}}",
               "host": [
                 "{{BASE_URL_TASKS}}"
-              ],
-              "query": [
-                {
-                  "key": "page",
-                  "value": "0"
-                },
-                {
-                  "key": "size",
-                  "value": "10"
-                },
-                {
-                  "key": "status",
-                  "value": "PENDING"
-                }
               ]
             }
           },
-          "response": []
+          "response": [
+            {
+              "name": "Tareas pendientes",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL_TASKS}}?status=PENDING",
+                  "host": [
+                    "{{BASE_URL_TASKS}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "PENDING"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": null
+            },
+            {
+              "name": "Tareas completadas",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL_TASKS}}?status=COMPLETED",
+                  "host": [
+                    "{{BASE_URL_TASKS}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "COMPLETED"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": null
+            },
+            {
+              "name": "Tareas en progreso",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL_TASKS}}?status=IN_PROGRESS",
+                  "host": [
+                    "{{BASE_URL_TASKS}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "IN_PROGRESS"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": null
+            },
+            {
+              "name": "Paginar",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL_TASKS}}?page=0&size=10",
+                  "host": [
+                    "{{BASE_URL_TASKS}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": null
+            },
+            {
+              "name": "Paginar y Filtrar",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{BASE_URL_TASKS}}?page=0&size=30&status=PENDING",
+                  "host": [
+                    "{{BASE_URL_TASKS}}"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "30"
+                    },
+                    {
+                      "key": "status",
+                      "value": "PENDING"
+                    }
+                  ]
+                }
+              },
+              "_postman_previewlanguage": null,
+              "header": null,
+              "cookie": [],
+              "body": null
+            }
+          ]
         },
         {
           "name": "Bucar tarea por id",
